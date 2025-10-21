@@ -1,0 +1,178 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-app
+  namespace: booking-system
+  labels:
+    app: my-app
+    version: v1
+spec:
+  replicas: 3
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      app: my-app
+  template:
+    metadata:
+      labels:
+        app: my-app
+        version: v1
+    spec:
+      containers:
+      - name: my-app
+        image: your-registry/my-app:latest
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 4000
+          name: http
+        env:
+        - name: MIX_ENV
+          value: "prod"
+        - name: PHX_SERVER
+          value: "true"
+        - name: PORT
+          value: "4000"
+        - name: DATABASE_URL
+          valueFrom:
+            secretKeyRef:
+              name: my-app-secrets
+              key: database-url
+        - name: SECRET_KEY_BASE
+          valueFrom:
+            secretKeyRef:
+              name: my-app-secrets
+              key: secret-key-base
+        - name: HCP_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: my-app-secrets
+              key: hcp-api-key
+        - name: MAPBOX_ACCESS_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: my-app-secrets
+              key: mapbox-access-token
+        - name: QDRANT_URL
+          valueFrom:
+            configMapKeyRef:
+              name: my-app-config
+              key: qdrant-url
+        - name: QDRANT_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: my-app-secrets
+              key: qdrant-api-key
+        - name: OPENAI_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: my-app-secrets
+              key: openai-api-key
+        - name: DSPY_SERVICE_URL
+          valueFrom:
+            configMapKeyRef:
+              name: my-app-config
+              key: dspy-service-url
+        - name: PHX_HOST
+          valueFrom:
+            configMapKeyRef:
+              name: my-app-config
+              key: phx-host
+        - name: POOL_SIZE
+          valueFrom:
+            configMapKeyRef:
+              name: my-app-config
+              key: pool-size
+        - name: DB_HOSTNAME
+          valueFrom:
+            configMapKeyRef:
+              name: my-app-config
+              key: db-hostname
+        resources:
+          requests:
+            memory: "512Mi"
+            cpu: "250m"
+          limits:
+            memory: "1Gi"
+            cpu: "500m"
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 4000
+          initialDelaySeconds: 60
+          periodSeconds: 30
+          timeoutSeconds: 10
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: /ready
+            port: 4000
+          initialDelaySeconds: 30
+          periodSeconds: 10
+          timeoutSeconds: 5
+          failureThreshold: 3
+        volumeMounts:
+        - name: logs
+          mountPath: /app/logs
+        - name: ml-models
+          mountPath: /app/ml_models
+        - name: tmp
+          mountPath: /app/tmp
+      volumes:
+      - name: logs
+        emptyDir: {}
+      - name: ml-models
+        persistentVolumeClaim:
+          claimName: ml-models-pvc
+      - name: tmp
+        emptyDir: {}
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 100
+            podAffinityTerm:
+              labelSelector:
+                matchExpressions:
+                - key: app
+                  operator: In
+                  values:
+                  - my-app
+              topologyKey: kubernetes.io/hostname
+      tolerations:
+      - key: "booking-system"
+        operator: "Equal"
+        value: "true"
+        effect: "NoSchedule"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: my-app-service
+  namespace: booking-system
+  labels:
+    app: my-app
+spec:
+  selector:
+    app: my-app
+  ports:
+  - name: http
+    port: 80
+    targetPort: 4000
+    protocol: TCP
+  type: ClusterIP
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: ml-models-pvc
+  namespace: booking-system
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: fast-ssd

@@ -1,0 +1,19 @@
+
+=== MAPBOX API VALIDATION ===
+
+✅ MAPBOX_API_KEY found: pk.eyJ1Ijoi...
+
+🧪 Testing MapBox API with sample coordinates...
+Origin: New York City (40.7128, -74.006)
+Destination: Times Square (40.7589, -73.9851)
+
+
+Testing basic MapBox API connectivity...
+Making direct HTTP request to: https://api.mapbox.com/directions/v5/mapbox/driving/-74.0060,40.7128;-73.9851,40.7589
+13:33:36.981 [debug] QUERY OK source="employees" db=11.1ms decode=1.8ms queue=168.5ms idle=0.0ms
+SELECT e0."id", e0."first_name", e0."last_name", e0."email", e0."mobile_number", e0."active", e0."service_areas", e0."skills", e0."hcp_data", e0."last_synced_at", e0."inserted_at", e0."updated_at" FROM "employees" AS e0 WHERE (e0."active" = TRUE) []
+✅ Direct API call SUCCESS (200)
+✅ JSON parsing SUCCESS
+  - Raw distance: 7989.537 meters (4.96 miles)
+  - Raw distance: 7989.537 meters (4.96 miles)
+  - Raw duration: 1416.808 seconds (24 minutes)

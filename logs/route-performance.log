@@ -1,0 +1,25 @@
+(.vrenv) PS C:\Users\harsh\OneDrive\Desktop\Elixir-Temporal-HCP> cd temporal_or_optimizer; elixir test/route_performance_test_script.exs
+Starting RoutePerformance tests...
+================================
+Testing duration accuracy calculations...
+Perfect estimate accuracy: 1.0
+50% overestimate accuracy: 0.5
+50% underestimate accuracy: 0.5
+Duration accuracy tests passed!
+
+Testing travel accuracy calculations...
+Perfect travel estimate accuracy: 1.0
+100% travel overestimate accuracy: 0.0
+Travel accuracy tests passed!
+
+Testing combined accuracy calculations...
+Perfect combined accuracy: 1.0
+Combined accuracy tests passed!
+
+Testing efficiency score calculations...
+Perfect efficiency score: 1.0
+80% completion efficiency score: 0.9
+Efficiency score tests passed!
+
+================================
+All RoutePerformance tests passed! ✅

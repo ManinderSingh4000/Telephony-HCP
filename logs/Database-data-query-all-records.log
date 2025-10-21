@@ -1,0 +1,89 @@
+
+15:40:03.543 [debug] QUERY OK source="employees" db=35.4ms decode=3.1ms queue=265.4ms idle=0.0ms
+SELECT e0."id", e0."first_name", e0."last_name", e0."email", e0."mobile_number", e0."active", e0."service_areas", e0."skills", e0."hcp_data", e0."last_synced_at", e0."inserted_at", e0."updated_at" FROM "employees" AS e0 WHERE (e0."active" = TRUE) []
+
+=== DATABASE RECORDS RETRIEVAL ===
+Retrieving all records from temporal_or_optimizer database...
+
+=== EMPLOYEES TABLE ===
+
+Total Employees: 5
+15:40:03.606 [debug] QUERY OK source="employees" db=7.0ms decode=0.1ms queue=1.1ms idle=110.1ms
+SELECT e0."id", e0."first_name", e0."last_name", e0."email", e0."mobile_number", e0."active", e0."service_areas", e0."skills", e0."hcp_data", e0."last_synced_at", e0."inserted_at", e0."updated_at" FROM "employees" AS e0 ORDER BY e0."inserted_at" []
+
+• ID: emp001
+  Name: John Doe
+  Email: john.doe@email.com
+  Mobile: +1-555-0101
+  Active: true
+  Skills: ["plumbing", "electrical"]
+  Service Areas: ["Downtown", "Midtown"]
+  Certified: true
+  Created: 2025-09-26 07:22:21Z
+  Updated: 2025-09-26 07:22:21Z
+
+• ID: emp002
+  Name: Jane Smith
+  Email: jane.smith@email.com
+  Mobile: +1-555-0102
+  Active: true
+  Skills: ["cleaning", "maintenance"]
+  Service Areas: ["Uptown", "Downtown"]
+  Certified: true
+  Created: 2025-09-26 07:22:21Z
+  Updated: 2025-09-26 07:22:21Z
+
+• ID: emp003
+  Name: Mike Johnson
+  Email: mike.johnson@email.com
+  Mobile: +1-555-0103
+  Active: true
+  Skills: ["repair", "installation"]
+  Service Areas: ["Suburbs", "Midtown"]
+  Certified: false
+  Created: 2025-09-26 07:22:21Z
+  Updated: 2025-09-26 07:22:21Z
+
+• ID: emp004
+  Name: Sarah Williams
+  Email: sarah.williams@email.com
+  Mobile: +1-555-0104
+  Active: true
+  Skills: ["electrical", "plumbing"]
+  Service Areas: ["Downtown", "Uptown"]
+  Certified: true
+  Created: 2025-09-26 07:22:21Z
+  Updated: 2025-09-26 07:22:21Z
+
+• ID: emp005
+  Name: David Brown
+  Email: david.brown@email.com
+  Mobile: +1-555-0105
+  Active: true
+  Skills: ["maintenance", "cleaning"]
+  Service Areas: ["Midtown", "Suburbs"]
+  Certified: true
+  Created: 2025-09-26 07:22:21Z
+  Updated: 2025-09-26 07:22:21Z
+
+=== TIME SLOTS TABLE ===
+Total Time Slots: 0
+15:40:03.637 [debug] QUERY OK source="time_slots" db=17.5ms queue=2.4ms idle=129.4ms
+SELECT t0."id", t0."date", t0."start_time", t0."end_time", t0."duration_minutes", t0."status", t0."slot_type", t0."job_id", t0."customer_id", t0."reservation_id", t0."reservation_expires_at", t0."customer_address", t0."service_type", t0."estimated_duration", t0."travel_time_from_previous", t0."created_by", t0."metadata", t0."last_updated_at", t0."employee_id", t0."inserted_at", t0."updated_at" FROM "time_slots" AS t0 ORDER BY t0."start_time" []
+
+No time slot records found.
+
+=== TIME OFF EVENTS TABLE ===
+15:40:03.647 [debug] QUERY OK source="time_off_events" db=5.0ms queue=3.2ms idle=151.0ms
+SELECT t0."id", t0."hcp_event_id", t0."event_name", t0."start_datetime", t0."end_datetime", t0."all_day", t0."recurring", t0."recurrence_rule", t0."source", t0."employee_id", t0."inserted_at", t0."updated_at" FROM "time_off_events" AS t0 ORDER BY t0."start_datetime" []
+Total Time Off Events: 0
+
+No time off event records found.
+
+=== DATABASE SUMMARY ===
+Employees: 5
+Time Slots: 0
+Time Off Events: 0
+
+✅ Database retrieval completed successfully!
+💾 The database contains operational data and is working properly.

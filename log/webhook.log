@@ -1,0 +1,65 @@
+
+Starting HCP API Discovery...
+
+=== Testing Webhook Events ===
+Discovering available webhook endpoints...
+✓ Found endpoint: /jobs.created
+✓ Found endpoint: /customers.created
+
+
+Available webhook endpoints: ["customers.created", "jobs.created"]
+
+Attempting to create webhook using endpoint: /customers.created
+
+✓ Webhook for appointment.created: Created successfully
+  
+  Response: {
+        "id":"cus_e8a78264ec764533b4d1b8b305e4d625",
+        "first_name":"Simarjeet",
+        "last_name":"Singh",
+        "email":"saabm314@gmail.com",
+        "mobile_number":null,
+        "home_number":null,
+        "work_number":null,
+        "company":null,
+        "notifications_enabled":true,
+        "lead_source":null,
+        "notes":null,
+        "created_at":"2025-09-29T11:45:05Z",
+        "updated_at":"2025-09-29T11:45:05Z",
+        "company_name":"Betty Miller Cleaning",
+        "company_id":"4eb494ce-f144-4018-a91e-687fb2792d48",
+        "tags":[],
+        "addresses":[]
+        }
+
+
+✓ Webhook for appointment.updated: Created successfully
+  
+  Response: {
+        "id":"cus_50dac905206a4a4199cae55382ee59e0",
+        "first_name":"Simarjeet",
+        "last_name":"Singh",
+        "email":"saabm314@gmail.com",
+        "mobile_number":null,
+        "home_number":null,
+        "work_number":null,
+        "company":null,
+        "notifications_enabled":true,
+        "lead_source":null,
+        "notes":null,
+        "created_at":"2025-09-29T11:45:06Z",
+        "updated_at":"2025-09-29T11:45:06Z",
+        "company_name":"Betty Miller Cleaning",
+        "company_id":"4eb494ce-f144-4018-a91e-687fb2792d48",
+        "tags":[],
+        "addresses":[]
+        }
+
+
+✓ Webhook for job.created: Created successfully
+  Response: {"id":"cus_cbae564e6f83452185150f9d0bc9cbc8","first_name":"Simarjeet","last_name":"Singh","email":"saabm314@gmail.com","mobile_number":null,"home_number":null,"work_number":null,"company":null,"notifications_enabled":true,"lead_source":null,"notes":null,"created_at":"2025-09-29T11:45:06Z","updated_at":"2025-09-29T11:45:06Z","company_name":"Betty Miller Cleaning","company_id":"4eb494ce-f144-4018-a91e-687fb2792d48","tags":[],"addresses":[]}
+✓ Webhook for job.status_changed: Created successfully
+  Response: {"id":"cus_c45419b6f78842f4b14dc9fcdf6ef2c0","first_name":"Simarjeet","last_name":"Singh","email":"saabm314@gmail.com","mobile_number":null,"home_number":null,"work_number":null,"company":null,"notifications_enabled":true,"lead_source":null,"notes":null,"created_at":"2025-09-29T11:45:07Z","updated_at":"2025-09-29T11:45:07Z","company_name":"Betty Miller Cleaning","company_id":"4eb494ce-f144-4018-a91e-687fb2792d48","tags":[],"addresses":[]}
+Discovery complete.
+

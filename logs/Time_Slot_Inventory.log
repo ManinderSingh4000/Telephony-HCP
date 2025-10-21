@@ -1,0 +1,362 @@
+(.vrenv) PS C:\Users\harsh\OneDrive\Desktop\Elixir-Temporal-HCP> cd temporal_or_optimizer; mix test test/simple_compilation_test.exs --no-start
+     warning: variable "booked_slot" is unused (if the variable is not meant to be used, prefix it with an underscore)
+     │
+ 214 │             {:ok, booked_slot} = InventoryService.confirm_reservation(
+     │                   ~
+     │
+     └─ lib/booking_orchestrator.ex:214:19: BookingOrchestrator.execute_booking_workflow_with_transaction/4
+
+     warning: variable "customer_context" is unused (if the variable is not meant to be used, prefix it with an underscore)
+     │
+ 178 │         customer_context = get_customer_context(customer_request.customer)
+     │         ~
+     │
+     └─ lib/booking_orchestrator.ex:178:9: BookingOrchestrator.execute_booking_workflow_with_transaction/4
+
+     warning: variable "opts" is unused (if the variable is not meant to be used, prefix it with an underscore)
+     │
+ 171 │   defp execute_booking_workflow_with_transaction(booking_id, customer_request, service_area, opts) do
+     │                                                                                              ~~~~
+     │
+     └─ lib/booking_orchestrator.ex:171:94: BookingOrchestrator.execute_booking_workflow_with_transaction/4
+
+     warning: variable "customer" is unused (if the variable is not meant to be used, prefix it with an underscore)
+     │
+ 273 │   defp get_customer_context(customer) do
+     │                             ~~~~~~~~
+     │
+     └─ lib/booking_orchestrator.ex:273:29: BookingOrchestrator.get_customer_context/1
+
+     warning: variable "crew" is unused (if the variable is not meant to be used, prefix it with an underscore)
+     │
+ 278 │   defp create_booking_with_retries(customer_request, crew, quote, reservation) do
+     │                                                      ~~~~
+     │
+     └─ lib/booking_orchestrator.ex:278:54: BookingOrchestrator.create_booking_with_retries/4
+
+     warning: variable "customer_request" is unused (if the variable is not meant to be used, prefix it with an underscore)
+     │
+ 278 │   defp create_booking_with_retries(customer_request, crew, quote, reservation) do
+     │                                    ~~~~~~~~~~~~~~~~
+     │
+     └─ lib/booking_orchestrator.ex:278:36: BookingOrchestrator.create_booking_with_retries/4
+
+     warning: variable "quote" is unused (if the variable is not meant to be used, prefix it with an underscore)
+     │
+ 278 │   defp create_booking_with_retries(customer_request, crew, quote, reservation) do
+     │                                                            ~~~~~
+     │
+     └─ lib/booking_orchestrator.ex:278:60: BookingOrchestrator.create_booking_with_retries/4
+
+     warning: variable "reservation" is unused (if the variable is not meant to be used, prefix it with an underscore)
+     │
+ 278 │   defp create_booking_with_retries(customer_request, crew, quote, reservation) do
+     │                                                                   ~~~~~~~~~~~
+     │
+     └─ lib/booking_orchestrator.ex:278:67: BookingOrchestrator.create_booking_with_retries/4
+
+     warning: variable "job_details" is unused (if the variable is not meant to be used, prefix it with an underscore)
+     │
+ 330 │   defp check_territory_availability(job_details, service_area, time_range, state) do
+     │                                     ~~~~~~~~~~~
+     │
+     └─ lib/booking_orchestrator.ex:330:37: BookingOrchestrator.check_territory_availability/4
+
+     warning: variable "new_preferences" is unused (if the variable is not meant to be used, prefix it with an underscore)
+     │
+ 341 │   defp handle_reschedule_logic(booking_id, new_preferences, service_area, state) do
+     │                                            ~~~~~~~~~~~~~~~
+     │
+     └─ lib/booking_orchestrator.ex:341:44: BookingOrchestrator.handle_reschedule_logic/4
+
+     warning: variable "service_area" is unused (if the variable is not meant to be used, prefix it with an underscore)
+     │
+ 341 │   defp handle_reschedule_logic(booking_id, new_preferences, service_area, state) do
+     │                                                             ~~~~~~~~~~~~
+     │
+     └─ lib/booking_orchestrator.ex:341:61: BookingOrchestrator.handle_reschedule_logic/4
+
+     warning: variable "state" is unused (if the variable is not meant to be used, prefix it with an underscore)
+     │
+ 341 │   defp handle_reschedule_logic(booking_id, new_preferences, service_area, state) do
+     │                                                                           ~~~~~
+     │
+     └─ lib/booking_orchestrator.ex:341:75: BookingOrchestrator.handle_reschedule_logic/4
+
+    warning: unused alias TimeSlot
+    │
+ 21 │   alias TimeSlotInventory.TimeSlot
+    │   ~
+    │
+    └─ lib/booking_orchestrator.ex:21:3
+
+    warning: variable "text" is unused (if the variable is not meant to be used, prefix it with an underscore)
+    │
+ 45 │   defp generate_embedding(text) do
+    │                           ~~~~
+    │
+    └─ lib/embedding_service.ex:45:27: BookingOrchestrator.EmbeddingService.generate_embedding/1
+
+    warning: variable "results" is unused (if the variable is not meant to be used, prefix it with an underscore)
+    │
+ 64 │   defp extract_preferences(results), do: []
+    │                            ~~~~~~~
+    │
+    └─ lib/embedding_service.ex:64:28: BookingOrchestrator.EmbeddingService.extract_preferences/1
+
+    warning: variable "results" is unused (if the variable is not meant to be used, prefix it with an underscore)
+    │
+ 65 │   defp extract_history(results), do: []
+    │                        ~~~~~~~
+    │
+    └─ lib/embedding_service.ex:65:24: BookingOrchestrator.EmbeddingService.extract_history/1
+
+    warning: variable "results" is unused (if the variable is not meant to be used, prefix it with an underscore)
+    │
+ 66 │   defp extract_notes(results), do: []
+    │                      ~~~~~~~
+    │
+    └─ lib/embedding_service.ex:66:22: BookingOrchestrator.EmbeddingService.extract_notes/1
+
+    warning: MyApp.BookingOrchestrator.create_booking/1 is undefined (module MyApp.BookingOrchestrator is not available or is yet to be defined)       
+    │
+ 69 │     case BookingOrchestrator.create_booking(input) do
+    │                              ~
+    │
+    └─ lib/my_app_web/graphql/resolvers/booking_resolver.ex:69:30: MyAppWeb.GraphQL.Resolvers.BookingResolver.create_booking/3
+
+    warning: MyApp.BookingOrchestrator.update_booking/2 is undefined (module MyApp.BookingOrchestrator is not available or is yet to be defined)       
+    │
+ 78 │     case BookingOrchestrator.update_booking(id, input) do
+    │                              ~
+    │
+    └─ lib/my_app_web/graphql/resolvers/booking_resolver.ex:78:30: MyAppWeb.GraphQL.Resolvers.BookingResolver.update_booking/3
+
+    warning: MyApp.BookingOrchestrator.cancel_booking/2 is undefined (module MyApp.BookingOrchestrator is not available or is yet to be defined)       
+    │
+ 85 │     case BookingOrchestrator.cancel_booking(id, reason) do
+    │                              ~
+    │
+    └─ lib/my_app_web/graphql/resolvers/booking_resolver.ex:85:30: MyAppWeb.GraphQL.Resolvers.BookingResolver.cancel_booking/3
+
+    warning: MyApp.DSPySchedulingService.get_crew_suggestions/3 is undefined (module MyApp.DSPySchedulingService is not available or is yet to be defined)
+    │
+  9 │     case DSPySchedulingService.get_crew_suggestions(service_area, service_type, customer_id) do
+    │                                ~
+    │
+    └─ lib/my_app_web/graphql/resolvers/dspy_resolver.ex:9:32: MyAppWeb.GraphQL.Resolvers.DSPyResolver.get_suggestions/3
+
+    warning: MyApp.HCPService.sync_data/2 is undefined (module MyApp.HCPService is not available or is yet to be defined)
+    │
+  8 │     case HCPService.sync_data(service_area, sync_type) do
+    │                     ~
+    │
+    └─ lib/my_app_web/graphql/resolvers/hcp_resolver.ex:8:21: MyAppWeb.GraphQL.Resolvers.HCPResolver.sync_data/3
+
+    warning: MyApp.RouteOptimizationService.get_optimization/2 is undefined (module MyApp.RouteOptimizationService is not available or is yet to be defined)
+    │
+  8 │     case RouteOptimizationService.get_optimization(crew_id, date) do
+    │                                   ~
+    │
+    └─ lib/my_app_web/graphql/resolvers/route_resolver.ex:8:35: MyAppWeb.GraphQL.Resolvers.RouteResolver.get_optimization/3
+
+    warning: MyApp.RouteOptimizationService.optimize_routes/3 is undefined (module MyApp.RouteOptimizationService is not available or is yet to be defined)
+    │
+ 19 │     case RouteOptimizationService.optimize_routes(service_area, date, crew_ids) do
+    │                                   ~
+    │
+    └─ lib/my_app_web/graphql/resolvers/route_resolver.ex:19:35: MyAppWeb.GraphQL.Resolvers.RouteResolver.optimize_routes/3
+
+    warning: TimeSlotInventory.InventoryService.release_time_slot/1 is undefined or private. Did you mean:
+
+          * reserve_time_slot/3
+          * reserve_time_slot/4
+
+    │
+ 57 │     case InventoryService.release_time_slot(time_slot_id) do
+    │                           ~
+    │
+    └─ lib/my_app_web/graphql/resolvers/time_slot_resolver.ex:57:27: MyAppWeb.GraphQL.Resolvers.TimeSlotResolver.release_time_slot/3
+
+    warning: Logger.warn/1 is deprecated. Use Logger.warning/2 instead
+    │
+ 33 │         Logger.warn("Route optimization failed: #{reason}, falling back to simple insertion")
+    │                ~
+    │
+    └─ lib/route_optimization_service.ex:33:16: BookingOrchestrator.RouteOptimizationService.find_optimal_insertion/4
+
+     warning: variable "customer_address" is unused (if the variable is not meant to be used, prefix it with an underscore)
+     │
+ 116 │   defp fallback_to_simple_insertion(crew_schedules, customer_address, duration, preferred_datetime) do
+     │                                                     ~~~~~~~~~~~~~~~~
+     │
+     └─ lib/route_optimization_service.ex:116:53: BookingOrchestrator.RouteOptimizationService.fallback_to_simple_insertion/4
+
+     warning: variable "duration_minutes" is unused (if the variable is not meant to be used, prefix it with an underscore)
+     │
+ 139 │   defp find_next_available_slot(existing_jobs, preferred_datetime, duration_minutes) do
+     │                                                                    ~~~~~~~~~~~~~~~~
+     │
+     └─ lib/route_optimization_service.ex:139:68: BookingOrchestrator.RouteOptimizationService.find_next_available_slot/3
+
+     warning: DateTime.from_iso8601!/1 is undefined or private. Did you mean:
+
+           * from_iso8601/1
+           * from_iso8601/2
+           * from_iso8601/3
+           * to_iso8601/1
+           * to_iso8601/2
+
+     │
+ 103 │         start_time: DateTime.from_iso8601!(best_solution["optimal_start_time"]),
+     │                              ~
+     │
+     └─ lib/route_optimization_service.ex:103:30: BookingOrchestrator.RouteOptimizationService.parse_optimization_result/2
+
+    warning: variable "params" is unused (if the variable is not meant to be used, prefix it with an underscore)
+    │
+ 45 │   defp execute_reschedule_workflow(params) do
+    │                                    ~~~~~~
+    │
+    └─ lib/temporal_workflow_service.ex:45:36: BookingOrchestrator.TemporalWorkflowService.execute_reschedule_workflow/1
+
+     warning: Logger.warn/1 is deprecated. Use Logger.warning/2 instead
+     │
+ 158 │         Logger.warn("Territory mismatch: Employee #{employee_id} in #{emp.service_area}, requested #{service_area}")
+     │                ~
+     │
+     └─ lib/time_slot_inventory/inventory_service.ex:158:16: TimeSlotInventory.InventoryService.handle_call/3
+
+     warning: variable "emp" is unused (if the variable is not meant to be used, prefix it with an underscore)
+     │
+ 197 │       emp ->
+     │       ~
+     │
+     └─ lib/time_slot_inventory/inventory_service.ex:197:7: TimeSlotInventory.InventoryService.handle_call/3
+
+     warning: Logger.warn/1 is deprecated. Use Logger.warning/2 instead
+     │
+ 306 │         Logger.warn("No crew found for HCP employees: #{inspect(hcp_employee_ids)}")
+     │                ~
+     │
+     └─ lib/time_slot_inventory/inventory_service.ex:306:16: TimeSlotInventory.InventoryService.handle_call/3
+
+     warning: variable "opts" is unused (if the variable is not meant to be used, prefix it with an underscore)
+     │
+ 446 │   defp check_time_availability_enhanced(slots, start_time, end_time, duration_minutes, opts) do
+     │                                                                                        ~~~~
+     │
+     └─ lib/time_slot_inventory/inventory_service.ex:446:88: TimeSlotInventory.InventoryService.check_time_availability_enhanced/5
+
+     warning: Logger.warn/1 is deprecated. Use Logger.warning/2 instead
+     │
+ 628 │           Logger.warn("HCP appointment sync conflict: #{inspect(reason)}")
+     │                  ~
+     │
+     └─ lib/time_slot_inventory/inventory_service.ex:628:18: TimeSlotInventory.InventoryService.sync_appointment_to_slots/2
+
+     warning: variable "date" is unused (if the variable is not meant to be used, prefix it with an underscore)
+     │
+ 606 │       date = DateTime.to_date(start_time)
+     │       ~
+     │
+     └─ lib/time_slot_inventory/inventory_service.ex:606:7: TimeSlotInventory.InventoryService.sync_appointment_to_slots/2
+
+     warning: variable "day_of_week" is unused (if the variable is not meant to be used, prefix it with an underscore)
+     │
+ 794 │   defp get_business_hours(service_area, day_of_week) do
+     │                                         ~~~~~~~~~~~
+     │
+     └─ lib/time_slot_inventory/inventory_service.ex:794:41: TimeSlotInventory.InventoryService.get_business_hours/2
+
+     warning: AuditLogging.log_job_completion/1 is undefined (module AuditLogging is not available or is yet to be defined). Make sure the module name is correct and has been specified in full (or that an alias has been defined)
+     │
+ 376 │       AuditLogging.log_job_completion(job_data)
+     │                    ~
+     │
+     └─ lib/time_slot_inventory/inventory_service.ex:376:20: TimeSlotInventory.InventoryService.handle_info/2
+
+     warning: InventoryService.check_availability/3 is undefined (module InventoryService is not available or is yet to be defined). Did you mean:     
+
+           * TimeSlotInventory.InventoryService.check_availability/3
+
+     │
+ 610 │       case InventoryService.check_availability(crew_id, start_time, duration_minutes) do
+     │                             ~
+     │
+     └─ lib/time_slot_inventory/inventory_service.ex:610:29: TimeSlotInventory.InventoryService.sync_appointment_to_slots/2
+
+     warning: InventoryService.reserve_time_slot/4 is undefined (module InventoryService is not available or is yet to be defined). Did you mean:      
+
+           * TimeSlotInventory.InventoryService.reserve_time_slot/4
+
+     │
+ 613 │           case InventoryService.reserve_time_slot(crew_id, start_time, duration_minutes,
+     │                                 ~
+     │
+     └─ lib/time_slot_inventory/inventory_service.ex:613:33: TimeSlotInventory.InventoryService.sync_appointment_to_slots/2
+
+     warning: InventoryService.confirm_reservation/2 is undefined (module InventoryService is not available or is yet to be defined). Did you mean:
+
+           * TimeSlotInventory.InventoryService.confirm_reservation/2
+
+     │
+ 618 │               InventoryService.confirm_reservation(reservation.id, %{
+     │                                ~
+     │
+     └─ lib/time_slot_inventory/inventory_service.ex:618:32: TimeSlotInventory.InventoryService.sync_appointment_to_slots/2
+
+     warning: AuditLogging.log_event/5 is undefined (module AuditLogging is not available or is yet to be defined). Make sure the module name is correct and has been specified in full (or that an alias has been defined)
+     │
+ 689 │     AuditLogging.log_event(
+     │                  ~
+     │
+     └─ lib/time_slot_inventory/inventory_service.ex:689:18: TimeSlotInventory.InventoryService.publish_inventory_event/2
+
+     warning: AuditLogging.log_event/5 is undefined (module AuditLogging is not available or is yet to be defined). Make sure the module name is correct and has been specified in full (or that an alias has been defined)
+     │
+ 856 │     AuditLogging.log_event(
+     │                  ~
+     │
+     └─ lib/time_slot_inventory/inventory_service.ex:856:18: TimeSlotInventory.InventoryService.log_time_slot_action/3
+
+     warning: Logger.info/1 is undefined or private. However, there is a macro with the same name and arity. Be sure to require Logger if you intend to invoke this macro
+     │
+ 934 │     Logger.info("Processing HCP appointment sync for appointment #{payload["id"]}")
+     │            ~
+     │
+     └─ lib/time_slot_inventory/inventory_service.ex:934:12: HCPSyncJob.perform/1
+
+     warning: Logger.info/1 is undefined or private. However, there is a macro with the same name and arity. Be sure to require Logger if you intend to invoke this macro
+     │
+ 938 │         Logger.info("HCP appointment sync completed: #{inspect(result)}")
+     │                ~
+     │
+     └─ lib/time_slot_inventory/inventory_service.ex:938:16: HCPSyncJob.perform/1
+
+     warning: Logger.info/1 is undefined or private. However, there is a macro with the same name and arity. Be sure to require Logger if you intend to invoke this macro
+     │
+ 975 │         Logger.info("Stored job completion data for ML training: #{job_data["id"]}")
+     │                ~
+     │
+     └─ lib/time_slot_inventory/inventory_service.ex:975:16: HCPSyncJob.perform/1
+
+     warning: Logger.error/1 is undefined or private. However, there is a macro with the same name and arity. Be sure to require Logger if you intend to invoke this macro
+     │
+ 942 │         Logger.error("HCP appointment sync failed: #{inspect(reason)}")
+     │                ~
+     │
+     └─ lib/time_slot_inventory/inventory_service.ex:942:16: HCPSyncJob.perform/1
+
+     warning: AuditLogging.import_historical_job_performance/1 is undefined (module AuditLogging is not available or is yet to be defined). Make sure the module name is correct and has been specified in full (or that an alias has been defined) 
+     │
+ 965 │         AuditLogging.import_historical_job_performance(%{
+     │                      ~
+     │
+     └─ lib/time_slot_inventory/inventory_service.ex:965:22: HCPSyncJob.perform/1
+
+Running ExUnit with seed: 139536, max_cases: 24
+
+....
+Finished in 0.1 seconds (0.00s async, 0.1s sync)
+4 tests, 0 failures
